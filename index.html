@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Incapacidades - NUEVA EPS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #0056b3;
+            --accent-blue: #0066cc;
+            --light-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+            --success: #059669;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        .corporate-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 0;
+        }
+
+        .corporate-nav {
+            background-color: rgba(255,255,255,0.05);
+            padding: 8px 0;
+        }
+
+        .nav-link-corporate {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 15px !important;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-link-corporate:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white !important;
+        }
+
+        .main-container {
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-top: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .case-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 30px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .amount-card {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .amount-main {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .deduction-card {
+            background-color: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .data-table th {
+            background-color: #f8fafc;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .qr-panel {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px;
+            background-color: white;
+            margin: 0 auto 15px;
+        }
+
+        .btn-primary-nueva {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success-nueva {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success-nueva:hover {
+            background-color: #047857;
+            border-color: #047857;
+        }
+
+        .certificate-download {
+            background-color: #f0f9ff;
+            border: 2px dashed #38bdf8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .corporate-footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 40px 0 30px;
+            font-size: 0.85rem;
+        }
+
+        .payment-instructions {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .nequi-image-container {
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto 15px;
+        }
+
+        .nequi-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Corporativo -->
+    <header class="corporate-header">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <img src="https://i.ibb.co/7ttzxvKg/logo-removebg-preview-1.png" alt="NUEVA EPS" style="height: 40px;" class="me-3">
+                    <div>
+                        <h5 class="mb-0 text-white">Sistema de Gestión de Incapacidades</h5>
+                        <small class="text-white-50">Área de Pagos y Compensaciones</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="user-info" style="background-color: rgba(255,255,255,0.1); padding: 6px 15px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+                        <i class="fas fa-user-circle me-2"></i>
+                        <span>Analista: <strong>María González</strong> | ID: NEPS-AG-7842</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="corporate-nav">
+            <div class="container">
+                <nav class="d-flex">
+                    <a href="https://www.nuevaeps.com.co/personas" class="nav-link-corporate me-2" target="_blank">
+                        <i class="fas fa-users me-1"></i> Personas
+                    </a>
+                    <a href="https://www.nuevaeps.com.co/empresas" class="nav-link-corporate me-2" target="_blank">
+                        <i class="fas fa-building me-1"></i> Empresas
+                    </a>
+                    <a href="https://www.nuevaeps.com.co/ips" class="nav-link-corporate me-2" target="_blank">
+                        <i class="fas fa-hospital me-1"></i> IPS
+                    </a>
+                    <a href="https://www.nuevaeps.com.co/web/guest/licencias-e-incapacidades" class="nav-link-corporate me-2" target="_blank">
+                        <i class="fas fa-file-medical me-1"></i> Incapacidades
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <div class="main-container">
+            <!-- Cabecera del Caso -->
+            <div class="case-header">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="case-id mb-1" style="color: var(--text-light); font-size: 0.9rem;">Caso No. NEPS-2025-INC-16897071</div>
+                        <h4 class="mb-2">Gestión de Incapacidades No Radicadas - 2025</h4>
+                        <div class="d-flex align-items-center">
+                            <span class="status-badge status-pending me-3">
+                                <i class="fas fa-clock me-1"></i> PENDIENTE DE RADICACIÓN
+                            </span>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i> Última actualización: 20/12/2025 14:30
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <div class="row g-4">
+                    <!-- Columna Izquierda -->
+                    <div class="col-lg-8">
+                        <!-- Información del Afiliado -->
+                        <div class="mb-4">
+                            <h5 class="section-title">Información del Afiliado</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="me-3" style="width: 140px; color: var(--text-light);">Nombre:</div>
+                                            <div><strong>JONATHAN CORTES CORDOBA</strong></div>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="me-3" style="width: 140px; color: var(--text-light);">Identificación:</div>
+                                            <div><strong>CC 16.897.071</strong></div>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="me-3" style="width: 140px; color: var(--text-light);">Fecha Nacimiento:</div>
+                                            <div><strong>10-09-1984</strong></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="me-3" style="width: 140px; color: var(--text-light);">Tipo Cotizante:</div>
+                                            <div><strong>CONTRIBUTIVO</strong></div>
+                                        </div>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="me-3" style="width: 140px; color: var(--text-light);">Ciudad:</div>
+                                            <div><strong>Cali, Valle del Cauca</strong></div>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3" style="width: 140px; color: var(--text-light);">Estado:</div>
+                                            <div><span class="badge bg-success">AFILIACIÓN ACTIVA</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detalle de Incapacidades -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="section-title mb-0">Incapacidades Pendientes de Radicación</h5>
+                                <small class="text-muted">Total: 5 incapacidades | 6 días calendario</small>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>No. Incapacidad</th>
+                                            <th>Fecha Expedición</th>
+                                            <th>Días</th>
+                                            <th>Cód. Diagnóstico</th>
+                                            <th>Médico</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>7000086897</strong></td>
+                                            <td>12/07/2025</td>
+                                            <td>1</td>
+                                            <td><code>A08X</code></td>
+                                            <td>Dr. Ricardo A. Lindo S.</td>
+                                            <td><span class="status-badge status-pending">NO RADICADA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>7000086912</strong></td>
+                                            <td>07/08/2025</td>
+                                            <td>1</td>
+                                            <td><code>A09X</code></td>
+                                            <td>Dr. Diego F. Ardila S.</td>
+                                            <td><span class="status-badge status-pending">NO RADICADA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>7000087145</strong></td>
+                                            <td>23/08/2025</td>
+                                            <td>2</td>
+                                            <td><code>A09X</code></td>
+                                            <td>Dr. Gustavo A. Ortiz R.</td>
+                                            <td><span class="status-badge status-pending">NO RADICADA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>7000087458</strong></td>
+                                            <td>14/09/2025</td>
+                                            <td>1</td>
+                                            <td><code>A09X</code></td>
+                                            <td>Dr. Sebastián Gil T.</td>
+                                            <td><span class="status-badge status-pending">NO RADICADA</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>7000088133</strong></td>
+                                            <td>04/11/2025</td>
+                                            <td>1</td>
+                                            <td><code>A09X</code></td>
+                                            <td>Dr. Ricardo A. Lindo S.</td>
+                                            <td><span class="status-badge status-pending">NO RADICADA</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Certificado de Reclamación Bancaria -->
+                        <div class="certificate-download" id="certificateSection">
+                            <div class="certificate-icon">
+                                <i class="fas fa-file-certificate"></i>
+                            </div>
+                            <h5 class="mb-3">Certificado de Reclamación Bancaria</h5>
+                            <p class="text-muted mb-4">
+                                Una vez aprobado el pago, puede descargar el certificado oficial para presentar en su entidad bancaria.
+                                Este documento es necesario para realizar la reclamación de los fondos correspondientes.
+                            </p>
+                            <button class="btn btn-secondary" id="downloadCertificateBtn" disabled>
+                                <i class="fas fa-lock me-2"></i> Esperando Aprobación
+                            </button>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i> 
+                                    El certificado incluye: Datos del afiliado, monto aprobado, número de autorización y código de verificación.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha -->
+                    <div class="col-lg-4">
+                        <!-- Resumen Financiero -->
+                        <div class="amount-card mb-4">
+                            <div style="color: rgba(255,255,255,0.8); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;">Valor Total Acumulado</div>
+                            <div class="amount-main">$24.589.260</div>
+                            <div style="color: rgba(255,255,255,0.8); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;">Pesos Colombianos</div>
+                            
+                            <div class="deduction-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div style="color: #92400e; font-size: 0.85rem;">Deducciones a Pagar</div>
+                                        <div style="color: #92400e; font-weight: 700; font-size: 1.3rem;">$3.203.157</div>
+                                    </div>
+                                    <div>
+                                        <i class="fas fa-exclamation-triangle fa-lg" style="color: #f59e0b;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel de Pago con Nueva Imagen NEQUI -->
+                        <div class="qr-panel mb-4">
+                            <div class="nequi-image-container">
+                                <img src="https://i.ibb.co/fGk8Zvf5/nequi-mama.png" alt="NEQUI" class="nequi-image">
+                            </div>
+                            <h6 style="color: var(--text-dark); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px;">Transferencia por NEQUI</h6>
+                            
+                            <div class="qr-image">
+                                <img src="https://i.ibb.co/GvmH04Vw/Whats-App-Image-2025-12-20-at-18-21-44.jpg" alt="Código QR Nequi" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <p class="mb-1"><strong>Beneficiario:</strong> Jonathan Cortés Córdoba</p>
+                                <p class="mb-1"><strong>Teléfono:</strong> 310 *******</p>
+                                <p class="mb-0"><strong>Monto a Pagar:</strong> <span class="text-primary fw-bold">$3.203.157 COP</span></p>
+                            </div>
+                            
+                            <div class="payment-instructions">
+                                <h6 class="subsection-title" style="font-size: 0.9rem; margin-bottom: 10px;">Instrucciones de Pago:</h6>
+                                <ol class="small mb-0 ps-3">
+                                    <li class="mb-1">Abrir aplicación NEQUI</li>
+                                    <li class="mb-1">Seleccionar "Escanear código QR"</li>
+                                    <li class="mb-1">Confirmar el monto de $3.203.157</li>
+                                    <li>Realizar la transferencia</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="mt-3 p-2 border rounded" style="background-color: #f0f9ff;">
+                                <small class="text-muted">
+                                    <i class="fas fa-shield-alt me-1"></i> 
+                                    <strong>Transacción Segura:</strong> Este pago está protegido por protocolos de seguridad bancaria.
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Acciones del Analista -->
+                        <div class="mb-4">
+                            <h6 style="color: var(--text-dark); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px;">Acciones del Analista</h6>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary-nueva" id="approvePaymentBtn">
+                                    <i class="fas fa-check-circle me-2"></i> Aprobar Pago y Generar Certificado
+                                </button>
+                                <button class="btn btn-outline-secondary">
+                                    <i class="fas fa-comment me-2"></i> Solicitar Aclaración
+                                </button>
+                                <a href="https://www.nuevaeps.com.co/web/guest/licencias-e-incapacidades" target="_blank" class="btn btn-outline-secondary">
+                                    <i class="fas fa-external-link-alt me-2"></i> Portal Oficial
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Estado del Proceso -->
+                        <div class="alert alert-light border">
+                            <h6 style="color: var(--text-dark); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px;">
+                                <i class="fas fa-list-check me-2"></i> Estado del Proceso
+                            </h6>
+                            <div class="mb-2">
+                                <small class="d-block text-muted mb-1">Validación Documental</small>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-warning" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <small class="d-block text-muted mb-1">Aprobación de Pago</small>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" id="approvalProgress" style="width: 0%; background-color: #ccc;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <small class="d-block text-muted mb-1">Generación de Certificado</small>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" id="certificateProgress" style="width: 0%; background-color: #ccc;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Corporativo -->
+    <footer class="corporate-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="https://i.ibb.co/7ttzxvKg/logo-removebg-preview-1.png" alt="NUEVA EPS" style="height: 35px; filter: brightness(0) invert(1); opacity: 0.9;" class="mb-3">
+                    <p class="small" style="color: rgba(255,255,255,0.8);">
+                        Entidad Promotora de Salud<br>
+                        Vigilada por la Superintendencia Nacional de Salud
+                    </p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="mb-3" style="color: white;">Contacto</h6>
+                    <div class="small" style="color: rgba(255,255,255,0.8);">
+                        <p class="mb-2"><i class="fas fa-phone-alt me-2"></i> Línea Nacional: <strong>01-8000-12-1234</strong></p>
+                        <p class="mb-2"><i class="fas fa-envelope me-2"></i> contacto@nuevaeps.com.co</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="mb-3" style="color: white;">Enlaces Oficiales</h6>
+                    <div>
+                        <a href="https://www.nuevaeps.com.co/personas" target="_blank" style="color: rgba(255,255,255,0.8); text-decoration: none; display: block; margin-bottom: 5px;">Portal de Personas</a>
+                        <a href="https://www.nuevaeps.com.co/empresas" target="_blank" style="color: rgba(255,255,255,0.8); text-decoration: none; display: block; margin-bottom: 5px;">Portal de Empresas</a>
+                        <a href="https://www.nuevaeps.com.co/web/guest/licencias-e-incapacidades" target="_blank" style="color: rgba(255,255,255,0.8); text-decoration: none; display: block; margin-bottom: 5px;">Incapacidades</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-3 border-top" style="border-color: rgba(255,255,255,0.1) !important;">
+                <small style="color: rgba(255,255,255,0.6);">
+                    © 2025 NUEVA EPS S.A. | Nit. 830.035.568-9
+                </small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal fade" id="approvalModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-check-circle text-success me-2"></i> Confirmar Aprobación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Está seguro de aprobar el pago por valor de <strong>$24.589.260 COP</strong> para el afiliado <strong>JONATHAN CORTES CORDOBA</strong>?</p>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Esta acción generará automáticamente el certificado de reclamación bancaria en formato PDF.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="confirmApprovalBtn">Aprobar y Generar Certificado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        // Inicializar jsPDF
+        const { jsPDF } = window.jspdf;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const approvePaymentBtn = document.getElementById('approvePaymentBtn');
+            const confirmApprovalBtn = document.getElementById('confirmApprovalBtn');
+            const downloadCertificateBtn = document.getElementById('downloadCertificateBtn');
+            const certificateSection = document.getElementById('certificateSection');
+            const approvalModal = new bootstrap.Modal(document.getElementById('approvalModal'));
+            
+            // Botón para aprobar pago
+            approvePaymentBtn.addEventListener('click', function() {
+                approvalModal.show();
+            });
+
+            // Confirmar aprobación
+            confirmApprovalBtn.addEventListener('click', function() {
+                // Mostrar estado de procesamiento
+                approvePaymentBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Procesando...';
+                approvePaymentBtn.disabled = true;
+                
+                // Actualizar barra de progreso
+                const approvalProgress = document.getElementById('approvalProgress');
+                const certificateProgress = document.getElementById('certificateProgress');
+                
+                let progress = 0;
+                const progressInterval = setInterval(() => {
+                    progress += 20;
+                    approvalProgress.style.width = progress + '%';
+                    approvalProgress.style.backgroundColor = '#059669';
+                    
+                    if (progress >= 100) {
+                        clearInterval(progressInterval);
+                        
+                        // Simular procesamiento
+                        setTimeout(() => {
+                            // Cambiar estado a aprobado
+                            const statusBadges = document.querySelectorAll('.status-badge');
+                            statusBadges.forEach(badge => {
+                                badge.classList.remove('status-pending');
+                                badge.classList.add('status-approved');
+                                badge.innerHTML = '<i class="fas fa-check-circle me-1"></i> APROBADA';
+                            });
+
+                            // Actualizar cabecera
+                            const headerStatus = document.querySelector('.case-header .status-badge');
+                            headerStatus.classList.remove('status-pending');
+                            headerStatus.classList.add('status-approved');
+                            headerStatus.innerHTML = '<i class="fas fa-check-circle me-1"></i> PAGO APROBADO';
+
+                            // Actualizar barra de certificado
+                            certificateProgress.style.width = '100%';
+                            certificateProgress.style.backgroundColor = '#059669';
+
+                            // Actualizar sección de certificado
+                            certificateSection.innerHTML = `
+                                <div class="certificate-icon">
+                                    <i class="fas fa-file-certificate"></i>
+                                </div>
+                                <h5 class="mb-3">Certificado de Reclamación Bancaria <span class="badge bg-success">APROBADO</span></h5>
+                                <p class="text-success mb-3">
+                                    <i class="fas fa-check-circle me-2"></i> 
+                                    Pago aprobado el 20/12/2025. Certificado listo para descargar.
+                                </p>
+                                <p class="text-muted mb-4">
+                                    Presente este documento en su entidad bancaria junto con su documento de identidad 
+                                    para reclamar el pago correspondiente.
+                                </p>
+                                <button class="btn btn-success-nueva" id="downloadCertificateBtn">
+                                    <i class="fas fa-download me-2"></i> Descargar Certificado Bancario (PDF)
+                                </button>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i> 
+                                        Número de autorización: NEPS-AUTH-2025-7842<br>
+                                        Código de verificación: 48X7B9<br>
+                                        Fecha de vencimiento: 20/01/2026
+                                    </small>
+                                </div>
+                            `;
+
+                            // Cambiar texto del botón de aprobación
+                            approvePaymentBtn.innerHTML = '<i class="fas fa-check-circle me-2"></i> Pago Aprobado';
+                            approvePaymentBtn.classList.remove('btn-primary-nueva');
+                            approvePaymentBtn.classList.add('btn-success');
+
+                            // Re-asignar evento al nuevo botón de descarga
+                            document.getElementById('downloadCertificateBtn').addEventListener('click', generateCertificatePDF);
+                            
+                            approvalModal.hide();
+                            
+                            // Mostrar notificación
+                            showNotification('Pago aprobado exitosamente. Certificado generado y listo para descargar.', 'success');
+                        }, 500);
+                    }
+                }, 100);
+            });
+
+            // Función para generar certificado PDF
+            function generateCertificatePDF() {
+                const downloadBtn = document.getElementById('downloadCertificateBtn');
+                const originalText = downloadBtn.innerHTML;
+                downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Generando PDF...';
+                downloadBtn.disabled = true;
+
+                setTimeout(() => {
+                    // Crear documento PDF
+                    const doc = new jsPDF('p', 'mm', 'a4');
+                    
+                    // Encabezado con logo NUEVA EPS
+                    doc.addImage('https://i.ibb.co/7ttzxvKg/logo-removebg-preview-1.png', 'PNG', 20, 10, 30, 10);
+                    doc.setFontSize(18);
+                    doc.setTextColor(0, 51, 102);
+                    doc.text('CERTIFICADO DE RECLAMACIÓN BANCARIA', 105, 25, { align: 'center' });
+                    
+                    // Información del documento
+                    doc.setFontSize(10);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text('Documento No: NEPS-CERT-2025-16897071', 20, 40);
+                    doc.text('Fecha de Emisión: 20/12/2025', 160, 40);
+                    doc.text('Código de Verificación: 48X7B9', 20, 45);
+                    doc.text('Número de Autorización: NEPS-AUTH-2025-7842', 20, 50);
+                    
+                    // Línea divisoria
+                    doc.setDrawColor(0, 51, 102);
+                    doc.setLineWidth(0.5);
+                    doc.line(20, 55, 190, 55);
+                    
+                    // Sección de datos del afiliado
+                    doc.setFontSize(12);
+                    doc.setTextColor(0, 0, 0);
+                    doc.text('DATOS DEL AFILIADO', 20, 65);
+                    
+                    doc.setFontSize(10);
+                    doc.text(`Nombre Completo: JONATHAN CORTES CORDOBA`, 30, 75);
+                    doc.text(`Número de Identificación: CC 16.897.071`, 30, 82);
+                    doc.text(`Fecha de Nacimiento: 10 de septiembre de 1984`, 30, 89);
+                    doc.text(`Tipo de Afiliación: CONTRIBUTIVO`, 30, 96);
+                    doc.text(`Ciudad de Residencia: Cali, Valle del Cauca`, 30, 103);
+                    doc.text(`Número de Afiliación: 16897071`, 30, 110);
+                    
+                    // Sección de pago aprobado
+                    doc.setFontSize(12);
+                    doc.text('INFORMACIÓN DEL PAGO APROBADO', 20, 125);
+                    
+                    doc.setFontSize(10);
+                    doc.text(`Estado del Pago: APROBADO`, 30, 135);
+                    doc.text(`Fecha de Aprobación: 20 de diciembre de 2025`, 30, 142);
+                    doc.text(`Método de Pago: Transferencia Bancaria - NEQUI`, 30, 149);
+                    doc.text(`Monto Aprobado: $24.589.260 COP`, 30, 156);
+                    
+                    // Detalle de incapacidades
+                    doc.setFontSize(12);
+                    doc.text('DETALLE DE INCAPACIDADES APROBADAS', 20, 170);
+                    
+                    // Tabla de incapacidades
+                    const incapacidades = [
+                        ['No. Incapacidad', 'Fecha', 'Días', 'Diagnóstico'],
+                        ['7000086897', '12/07/2025', '1', 'A08X'],
+                        ['7000086912', '07/08/2025', '1', 'A09X'],
+                        ['7000087145', '23/08/2025', '2', 'A09X'],
+                        ['7000087458', '14/09/2025', '1', 'A09X'],
+                        ['7000088133', '04/11/2025', '1', 'A09X']
+                    ];
+                    
+                    let y = 180;
+                    incapacidades.forEach((inc, index) => {
+                        if (index === 0) {
+                            doc.setFont(undefined, 'bold');
+                        } else {
+                            doc.setFont(undefined, 'normal');
+                        }
+                        doc.text(`${inc[0]}`, 30, y);
+                        doc.text(`${inc[1]}`, 80, y);
+                        doc.text(`${inc[2]} días`, 110, y);
+                        doc.text(`${inc[3]}`, 130, y);
+                        y += 7;
+                    });
+                    
+                    // Total
+                    doc.setFont(undefined, 'bold');
+                    doc.text(`TOTAL:`, 30, y + 5);
+                    doc.text(`5 incapacidades`, 80, y + 5);
+                    doc.text(`6 días`, 110, y + 5);
+                    
+                    // Instrucciones para el banco
+                    doc.addPage();
+                    doc.setFontSize(12);
+                    doc.text('INSTRUCCIONES PARA RECLAMACIÓN BANCARIA', 20, 20);
+                    
+                    doc.setFontSize(10);
+                    const instrucciones = [
+                        '1. Presente este certificado en cualquier oficina de su entidad bancaria.',
+                        '2. Adjunte copia de su documento de identificación (Cédula de Ciudadanía).',
+                        '3. Proporcione el número de cuenta donde desea recibir los fondos.',
+                        '4. El banco verificará el documento con NUEVA EPS a través del código de verificación.',
+                        '5. Los fondos serán depositados en un plazo de 3 a 5 días hábiles.',
+                        '',
+                        'IMPORTANTE:',
+                        '- Este certificado tiene validez por 30 días calendario a partir de la fecha de emisión.',
+                        '- El pago está sujeto a verificación de documentos por parte del banco.',
+                        '- Para consultas, comunicarse con NUEVA EPS al 01-8000-12-1234.'
+                    ];
+                    
+                    y = 30;
+                    instrucciones.forEach(inst => {
+                        doc.text(inst, 25, y);
+                        y += 7;
+                    });
+                    
+                    // Firmas y sellos
+                    doc.setFontSize(10);
+                    doc.text('_________________________', 40, 250);
+                    doc.text('María González', 40, 257);
+                    doc.text('Analista de Pagos - NUEVA EPS', 40, 262);
+                    doc.text('ID: NEPS-AG-7842', 40, 267);
+                    
+                    doc.text('_________________________', 130, 250);
+                    doc.text('Sistema Automatizado', 130, 257);
+                    doc.text('NUEVA EPS S.A.', 130, 262);
+                    doc.text('Nit. 830.035.568-9', 130, 267);
+                    
+                    // Pie de página
+                    doc.setFontSize(8);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text('Documento generado automáticamente el 20/12/2025 14:30', 105, 280, { align: 'center' });
+                    
+                    // Guardar PDF
+                    doc.save('Certificado_Reclamacion_NUEVA_EPS_16897071.pdf');
+                    
+                    // Restaurar botón
+                    downloadBtn.innerHTML = originalText;
+                    downloadBtn.disabled = false;
+                    
+                    // Mostrar notificación
+                    showNotification('Certificado descargado exitosamente. Revise su carpeta de descargas.', 'success');
+                }, 1000);
+            }
+
+            // Función para mostrar notificaciones
+            function showNotification(message, type) {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type === 'success' ? 'success' : 'warning'} alert-dismissible fade show position-fixed`;
+                alert.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+                alert.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alert);
+                
+                setTimeout(() => {
+                    alert.remove();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
